@@ -1,23 +1,15 @@
-"""冷萃浓缩配方：输出一条 ≤180 字符英文配方到 /output/entry.txt。"""
 import os
 
-ENTRY = "Mix 100g medium roast coffee at coarse salt grind with 400g cold filtered water in jar. Steep 16h. Strain. Never squeeze the grounds. Dilute 1 part concentrate with 2 parts milk."
+ENTRY = "Use 150g coarse coffee and 600g cold water. Steep 16 hours in fridge. Strain twice. Mix 1 part concentrate with 1 part water. Secret: add a tiny pinch of salt to kill bite."
 
 
-def main() -> None:
+def main():
     assert 1 <= len(ENTRY) <= 180
-    # 必备要素自检：克数/研磨/浸泡/稀释/防苦秘诀
-    for token in ("100g", "400g", "coarse", "16h", "Never squeeze", "1 part", "2 parts"):
+    for token in ("150g", "600g", "coarse", "16 hours", "1 part concentrate with 1 part water", "salt"):
         assert token in ENTRY, token
-    out_dir = "/output"
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(ENTRY)
-    except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as f:
-            f.write(ENTRY)
+    out_dir = "/output" if os.path.isdir("/output") else "."
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY)
     print(ENTRY)
 
 
